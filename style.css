@@ -1,0 +1,436 @@
+/* ============================================
+   style.css — Calculator Styles
+   Horizon TechX Frontend Internship Task 2
+   ============================================ */
+
+
+/* ── 1. Reset: Remove default margin/padding from all elements ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+
+/* ── 2. Color Variables (CSS Custom Properties) ── */
+/* These are like "color constants" — change here, updates everywhere */
+:root {
+  --bg:              #f0f2f5;   /* Page background — light grey */
+  --surface:         #ffffff;   /* White surface areas */
+  --card:            #ffffff;   /* Calculator card — white */
+  --border:          #e0e0e0;   /* Light grey border lines */
+  --accent:          #7c6af5;   /* Purple accent color */
+  --eq:              #f43f5e;   /* Red/pink for equals button */
+  --text:            #1a1a2e;   /* Dark text for readability */
+  --muted:           #888888;   /* Dimmed/secondary text */
+  --btn-num:         #f5f5f5;   /* Light grey number buttons */
+  --btn-op:          #ede9ff;   /* Light purple operator buttons */
+  --btn-hover-num:   #e8e8e8;   /* Number button hover */
+  --btn-hover-op:    #ddd5ff;   /* Operator button hover */
+  --radius:          16px;      /* Large rounded corners */
+  --radius-sm:       10px;      /* Small rounded corners */
+}
+
+
+/* ── 3. Body: Center everything on the page ── */
+body {
+  min-height: 100vh;              /* Full screen height */
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;            /* Center horizontally */
+  justify-content: center;        /* Center vertically */
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  padding: 20px;
+}
+
+
+/* ── 4. Brand Header (Horizon TechX above calculator) ── */
+.brand {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.brand-name {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.brand-sub {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 3px;
+  letter-spacing: 1px;
+}
+
+
+/* ── 5. Calculator Card ── */
+.calc {
+  width: 100%;
+  max-width: 360px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  /* Three layered shadows for depth */
+  box-shadow:
+    0 0 0 1px rgba(124, 106, 245, 0.12),
+    0 8px 32px rgba(0, 0, 0, 0.10),
+    0 2px 8px rgba(124, 106, 245, 0.08);
+}
+
+
+/* ── 6. Mode Tabs (Standard / Scientific) ── */
+.mode-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.mode-tab {
+  flex: 1;                  /* Each tab takes equal width */
+  padding: 10px 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+}
+
+/* Active tab: purple text */
+.mode-tab.active {
+  color: var(--accent);
+}
+
+/* Active tab: purple underline indicator */
+.mode-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 20%;
+  right: 20%;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px 2px 0 0;
+}
+
+
+/* ── 7. Display Screen ── */
+.display {
+  background: var(--surface);
+  padding: 20px 22px 16px;
+  border-bottom: 1px solid var(--border);
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;   /* Push content to bottom */
+  align-items: flex-end;       /* Right-align like a real calculator */
+}
+
+/* Small expression text above the main number */
+.display-expr {
+  font-size: 13px;
+  color: var(--muted);
+  min-height: 18px;
+  word-break: break-all;
+  text-align: right;
+}
+
+/* Main big number on the screen */
+.display-main {
+  font-size: 42px;
+  font-weight: 300;
+  color: #1a1a2e;
+  letter-spacing: -1px;
+  word-break: break-all;
+  text-align: right;
+  line-height: 1.1;
+  transition: font-size 0.15s;
+}
+
+/* Auto-shrink font for long numbers */
+.display-main.shrink { font-size: 28px; }
+.display-main.tiny   { font-size: 20px; }
+
+
+/* ── 8. History Panel ── */
+.history-panel {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  max-height: 0;           /* Hidden by default */
+  overflow: hidden;
+  transition: max-height 0.3s ease;  /* Smooth slide open */
+}
+
+/* When open class is added by JavaScript */
+.history-panel.open {
+  max-height: 160px;
+}
+
+.history-inner {
+  padding: 10px 16px;
+  max-height: 160px;
+  overflow-y: auto;        /* Scroll if too many items */
+}
+
+.history-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.history-item {
+  font-size: 13px;
+  color: var(--muted);
+  padding: 4px 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.history-item:hover {
+  color: var(--text);
+}
+
+/* Result number shown in accent color */
+.history-item span {
+  color: var(--accent);
+}
+
+.no-history {
+  font-size: 12px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+
+/* ── 9. Buttons Area Wrapper ── */
+.btn-area {
+  padding: 14px;
+}
+
+
+/* ── 10. History Toggle Row ── */
+.top-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.hist-toggle,
+.clear-hist {
+  flex: 1;
+  padding: 7px 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.hist-toggle:hover,
+.clear-hist:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+
+/* ── 11. Button Grids ── */
+
+/* Main calculator: 4 columns */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+/* Scientific row: 5 columns */
+.sci-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+
+/* ── 12. Base Button Style ── */
+.btn {
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0;
+  height: 58px;
+  font-size: 18px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.12s, transform 0.08s, box-shadow 0.12s;
+  position: relative;
+  overflow: hidden;            /* For ripple effect */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;  /* No highlight on mobile */
+}
+
+/* White flash overlay on click */
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: white;
+  transition: opacity 0.15s;
+}
+
+.btn:active::after {
+  opacity: 0.06;
+}
+
+/* Slight shrink animation on click */
+.btn:active {
+  transform: scale(0.95);
+}
+
+
+/* ── 13. Button Type Variants ── */
+
+/* Number buttons (0–9, decimal) */
+.btn-num {
+  background: var(--btn-num);
+  color: var(--text);
+}
+.btn-num:hover {
+  background: var(--btn-hover-num);
+}
+
+/* Operator buttons (+, −, ×, ÷) */
+.btn-op {
+  background: var(--btn-op);
+  color: #b8a4ff;
+  font-size: 20px;
+}
+.btn-op:hover {
+  background: var(--btn-hover-op);
+}
+
+/* Function buttons (%, scientific) */
+.btn-fn {
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+.btn-fn:hover {
+  background: #e8e4ff;
+  color: var(--text);
+}
+
+/* Equals button — gradient red/orange */
+.btn-eq {
+  background: linear-gradient(135deg, var(--eq), #fb923c);
+  color: #fff;
+  font-size: 22px;
+  box-shadow: 0 4px 20px rgba(244, 63, 94, 0.25);
+}
+.btn-eq:hover {
+  box-shadow: 0 6px 28px rgba(244, 63, 94, 0.4);
+}
+
+/* AC (All Clear) button — purple gradient */
+.btn-ac {
+  background: linear-gradient(135deg, #ede9ff, #ddd5ff);
+  color: #6c4fd8;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* Backspace / Delete button */
+.btn-del {
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 15px;
+}
+.btn-del:hover {
+  color: var(--eq);
+}
+
+/* Scientific buttons: shorter height */
+.btn-sci {
+  height: 44px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* 0 button spans 2 columns */
+.span2 {
+  grid-column: span 2;
+}
+
+
+/* ── 14. Keyboard Hint Text ── */
+.kbd-hint {
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 10px;
+  letter-spacing: 0.5px;
+}
+
+.kbd-hint kbd {
+  display: inline-block;
+  padding: 1px 5px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 10px;
+  margin: 0 1px;
+}
+
+
+/* ── 15. Ripple Click Effect ── */
+/* Created dynamically by JavaScript on button click */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  transform: scale(0);
+  animation: rip 0.4s linear;
+  pointer-events: none;
+}
+
+@keyframes rip {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+
+/* ── 16. Responsive Design ── */
+
+/* Tablet: already fine since max-width is 360px */
+
+/* Mobile (very small screens) */
+@media (max-width: 400px) {
+  .btn {
+    height: 52px;
+    font-size: 16px;
+  }
+  .display-main {
+    font-size: 36px;
+  }
+}

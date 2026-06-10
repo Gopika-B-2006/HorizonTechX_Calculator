@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Calculator — Horizon TechX</title>
+
+  <!-- Link to CSS file -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Brand Header -->
+  <div class="brand">
+    <div class="brand-name">Horizon TechX</div>
+    <div class="brand-sub">Calculator</div>
+  </div>
+
+  <!-- Calculator Box -->
+  <div class="calc" id="calc">
+
+    <!-- Mode Tabs: Standard / Scientific -->
+    <div class="mode-tabs">
+      <button class="mode-tab active" id="tab-std" onclick="setMode('standard')">Standard</button>
+      <button class="mode-tab" id="tab-sci" onclick="setMode('scientific')">Scientific</button>
+    </div>
+
+    <!-- Display Screen -->
+    <div class="display">
+      <div class="display-expr" id="expr"></div>
+      <div class="display-main" id="screen">0</div>
+    </div>
+
+    <!-- History Panel (hidden by default) -->
+    <div class="history-panel" id="histPanel">
+      <div class="history-inner">
+        <div class="history-label">Recent Calculations</div>
+        <div id="histList">
+          <div class="no-history">No history yet.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Buttons Area -->
+    <div class="btn-area">
+
+      <!-- History Toggle Row -->
+      <div class="top-row">
+        <button class="hist-toggle" onclick="toggleHistory()">📋 History</button>
+        <button class="clear-hist" onclick="clearHistory()">🗑 Clear History</button>
+      </div>
+
+      <!-- Scientific Buttons (shown only in Scientific mode) -->
+      <div class="sci-grid" id="sciGrid" style="display:none;">
+        <button class="btn btn-fn btn-sci" onclick="sciOp('sin')">sin</button>
+        <button class="btn btn-fn btn-sci" onclick="sciOp('cos')">cos</button>
+        <button class="btn btn-fn btn-sci" onclick="sciOp('tan')">tan</button>
+        <button class="btn btn-fn btn-sci" onclick="sciOp('log')">log</button>
+        <button class="btn btn-fn btn-sci" onclick="sciOp('ln')">ln</button>
+        <button class="btn btn-fn btn-sci" onclick="sciOp('sqrt')">√</button>
+        <button class="btn btn-fn btn-sci" onclick="sciOp('sqr')">x²</button>
+        <button class="btn btn-fn btn-sci" onclick="appendChar('^')">xʸ</button>
+        <button class="btn btn-fn btn-sci" onclick="appendChar('π')">π</button>
+        <button class="btn btn-fn btn-sci" onclick="appendChar('e')">e</button>
+      </div>
+
+      <!-- Main Calculator Buttons Grid -->
+      <div class="grid">
+
+        <!-- Row 1: AC, Delete, %, Divide -->
+        <button class="btn btn-ac"  onclick="allClear()">AC</button>
+        <button class="btn btn-del" onclick="deleteLast()">⌫</button>
+        <button class="btn btn-fn"  onclick="appendChar('%')">%</button>
+        <button class="btn btn-op"  onclick="appendChar('÷')">÷</button>
+
+        <!-- Row 2: 7, 8, 9, Multiply -->
+        <button class="btn btn-num" onclick="appendChar('7')">7</button>
+        <button class="btn btn-num" onclick="appendChar('8')">8</button>
+        <button class="btn btn-num" onclick="appendChar('9')">9</button>
+        <button class="btn btn-op"  onclick="appendChar('×')">×</button>
+
+        <!-- Row 3: 4, 5, 6, Minus -->
+        <button class="btn btn-num" onclick="appendChar('4')">4</button>
+        <button class="btn btn-num" onclick="appendChar('5')">5</button>
+        <button class="btn btn-num" onclick="appendChar('6')">6</button>
+        <button class="btn btn-op"  onclick="appendChar('−')">−</button>
+
+        <!-- Row 4: 1, 2, 3, Plus -->
+        <button class="btn btn-num" onclick="appendChar('1')">1</button>
+        <button class="btn btn-num" onclick="appendChar('2')">2</button>
+        <button class="btn btn-num" onclick="appendChar('3')">3</button>
+        <button class="btn btn-op"  onclick="appendChar('+')">+</button>
+
+        <!-- Row 5: 0 (wide), Dot, Equals -->
+        <button class="btn btn-num span2" onclick="appendChar('0')">0</button>
+        <button class="btn btn-num" onclick="appendChar('.')">.</button>
+        <button class="btn btn-eq"  onclick="calculate()">=</button>
+
+      </div>
+
+      <!-- Keyboard Shortcut Hint -->
+      <div class="kbd-hint">
+        Keyboard: <kbd>0–9</kbd> <kbd>+ − * /</kbd> <kbd>Enter</kbd> <kbd>Backspace</kbd> <kbd>Esc</kbd>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Link to JavaScript file (always at the bottom of body) -->
+  <script src="script.js"></script>
+
+</body>
+</html>
